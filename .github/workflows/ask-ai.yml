@@ -1,4 +1,5 @@
 name: Ask AI
+
 on:
   workflow_dispatch:
 
@@ -15,11 +16,13 @@ jobs:
         uses: actions/ai-inference@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          prompt: |
-            Give me a programming joke.
+          prompt-file: .github/prompts/joke.prompt.yml
+          model: openai/gpt-4.1
 
       - name: Display AI Response
+        env:
+          AI_RESPONSE: ${{ steps.ai-response.outputs.response }}
         run: |
-          echo "## 🤖 AI Response" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "${{ steps.ai-response.outputs.response }}" >> $GITHUB_STEP_SUMMARY
+          echo "## 🤖 AI Response" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "$AI_RESPONSE" >> "$GITHUB_STEP_SUMMARY"
